@@ -175,9 +175,9 @@ java -cp out package.Main
 |------|--------|--------|
 | Week 1 | Design Patterns & Principles | ✅ Completed |
 | Week 1 | Data Structures & Algorithms | ✅ Completed |
-| Week 2 | PL/SQL Programming | 🔄 In Progress |
-| Week 2 | TDD & Logging Framework | ⏳ Pending |
-| Week 3 | Spring Core & Maven | ⏳ Pending |
+| Week 2 | PL/SQL Programming | ✅ Completed  |
+| Week 2 | TDD & Logging Framework | ✅ Completed  |
+| Week 3 | Spring Core & Maven | 🔄 In Progress|
 | Week 3 | Spring Data JPA & Hibernate | ⏳ Pending |
 | Week 4 | Spring REST using Spring Boot | ⏳ Pending |
 | Week 5 | Microservices with Spring Cloud | ⏳ Pending |
