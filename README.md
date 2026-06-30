@@ -1,149 +1,215 @@
 # DN5-JavaFSE-Solutions
 
 Solutions for Cognizant's **Digital Nurture 5.0 – Deep Skilling Program**  
-Track: Java Full Stack Engineer (FSE)
+**Track:** Java Full Stack Engineer (FSE)
 
 ---
 
 ## About
 
-This repository contains my hands-on exercise submissions for the DN 5.0 Deep Skilling program.  
-The program covers 16 modules over 7 weeks including Design Patterns, DSA, Spring Boot, Microservices, React, and more.
+This repository contains my hands-on exercise submissions for the **Cognizant Digital Nurture 5.0 (DN 5.0)** Java Full Stack Engineer Program.
 
-- **University:** Lovely Professional University  
-- **Program:** B.Tech Computer Science and Engineering (2023–2027)  
-- **GitHub:** [dev-sharma-ui](https://github.com/dev-sharma-ui)
+The program covers 16 modules over 7 weeks, including Design Patterns, Data Structures & Algorithms, PL/SQL, Spring Boot, REST APIs, Microservices, React, DevOps, Docker, Cloud, and Generative AI.
+
+- **Name:** Amit Bhardwaj
+- **University:** Lovely Professional University
+- **Program:** B.Tech Computer Science and Engineering (2023–2027)
+- **GitHub:** [Amitbhardwaj001](https://github.com/Amitbhardwaj001)
 
 ---
 
-## Repository Structure
+# Repository Structure
 
-```
+```text
 DN5-JavaFSE-Solutions/
 │
 ├── Week1_Engineering_Concepts/
-│   ├── Design_Patterns/
-│   │   ├── SingletonPatternExample/
-│   │   └── FactoryMethodPatternExample/
+│   ├── DesignPatterns/
+│   │   ├── SingletonPattern/
+│   │   └── FactoryMethodPattern/
+│   │
 │   └── DSA/
 │       ├── EcommercePlatformSearch/
 │       └── FinancialForecasting/
 │
 ├── Week2_Programming_Languages/
+│
 ├── Week3_Products_Frameworks/
+│
 ├── Week4_Spring_REST/
+│
 ├── Week5_Microservices/
+│
 ├── Week6_React/
+│
 └── Week7_Platforms_GenAI/
 ```
 
 ---
 
-## Week 1 – Engineering Concepts
+# Week 1 – Engineering Concepts
 
-### Module 1: Design Patterns and Principles
+## Module 1: Design Patterns and Principles
 
-#### Exercise 1 – Singleton Pattern
-**Scenario:** Ensure a logging utility class has only one instance throughout the application lifecycle.
+### Exercise 1 – Singleton Pattern
+
+**Scenario**
+
+Ensure a Logger class has only one instance throughout the application lifecycle using the Singleton Design Pattern.
 
 | File | Description |
 |------|-------------|
-| `Logger.java` | Singleton class with private constructor and static getInstance() method |
-| `SingletonTest.java` | Verifies only one instance is created across multiple calls |
+| `Logger.java` | Singleton class with private constructor and static `getInstance()` method |
+| `SingletonTest.java` | Tests Singleton implementation |
 
-**Key concept:** The constructor is private so no external class can call `new Logger()`. The static `getInstance()` method returns the same object every time.
+**Concepts Covered**
+
+- Singleton Design Pattern
+- Lazy Initialization
+- Private Constructor
+- Static Instance
 
 ---
 
-#### Exercise 2 – Factory Method Pattern
-**Scenario:** A document management system that creates different types of documents (Word, PDF, Excel) using the Factory Method pattern.
+### Exercise 2 – Factory Method Pattern
+
+**Scenario**
+
+Implement a document management system that creates different document types using the Factory Method Design Pattern.
 
 | File | Description |
 |------|-------------|
-| `Document.java` | Interface defining open, save, close methods |
-| `WordDocument.java` | Concrete implementation for Word |
-| `PdfDocument.java` | Concrete implementation for PDF |
-| `ExcelDocument.java` | Concrete implementation for Excel |
-| `DocumentFactory.java` | Abstract factory with createDocument() method |
-| `WordDocumentFactory.java` | Returns a WordDocument |
-| `PdfDocumentFactory.java` | Returns a PdfDocument |
-| `ExcelDocumentFactory.java` | Returns an ExcelDocument |
-| `FactoryMethodTest.java` | Tests creation of all three document types |
+| `Document.java` | Document Interface |
+| `WordDocument.java` | Word Document |
+| `PdfDocument.java` | PDF Document |
+| `ExcelDocument.java` | Excel Document |
+| `DocumentFactory.java` | Abstract Factory |
+| `WordDocumentFactory.java` | Creates Word Document |
+| `PdfDocumentFactory.java` | Creates PDF Document |
+| `ExcelDocumentFactory.java` | Creates Excel Document |
+| `FactoryMethodTest.java` | Test Class |
 
-**Key concept:** The client code works with the `Document` interface and never calls `new` on a concrete class directly. Adding a new document type only requires a new factory — existing code stays untouched.
+**Concepts Covered**
+
+- Factory Method Pattern
+- Abstraction
+- Loose Coupling
+- Open/Closed Principle
 
 ---
 
-### Module 2: Data Structures and Algorithms
+## Module 2: Data Structures & Algorithms
 
-#### Exercise 2 – E-commerce Platform Search
-**Scenario:** Implement and compare linear search and binary search for a product catalogue.
+### Exercise 2 – E-commerce Platform Search
+
+**Scenario**
+
+Implement and compare Linear Search and Binary Search algorithms for an e-commerce product catalogue.
 
 | File | Description |
 |------|-------------|
-| `Product.java` | Product class with productId, productName, category |
-| `ProductSearch.java` | Linear search O(n) and binary search O(log n) implementations |
-| `ProductSearchTest.java` | Tests both algorithms, including not-found cases |
+| `Product.java` | Product Model |
+| `ProductSearch.java` | Search Algorithms |
+| `ProductSearchTest.java` | Test Cases |
 
-**Linear Search** – scans every element one by one. Works on unsorted arrays. Time complexity O(n).  
-**Binary Search** – repeatedly halves the search range. Requires a sorted array. Time complexity O(log n).  
+### Complexity
 
-For a large product catalogue, binary search is significantly faster once the data is sorted.
+| Algorithm | Time Complexity |
+|-----------|-----------------|
+| Linear Search | O(n) |
+| Binary Search | O(log n) |
 
 ---
 
-#### Exercise 7 – Financial Forecasting
-**Scenario:** Predict future investment values based on present value and a growth rate using recursion.
+### Exercise 7 – Financial Forecasting
+
+**Scenario**
+
+Predict future investment values using recursion.
 
 | File | Description |
 |------|-------------|
-| `FinancialForecaster.java` | Recursive and memoized recursive implementations |
-| `FinancialForecastingTest.java` | Tests forecasting for multiple years and growth rates |
+| `FinancialForecaster.java` | Recursive & Memoized Solution |
+| `FinancialForecastingTest.java` | Test Cases |
 
-**Recursive formula:**
-```
+### Recursive Formula
+
+```text
 futureValue(value, rate, 0) = value
-futureValue(value, rate, n) = futureValue(value, rate, n-1) * (1 + rate)
-```
 
-The memoized version caches results for each period so they are not recalculated on repeated queries.
+futureValue(value, rate, n)
+= futureValue(value, rate, n-1) × (1 + rate)
+```
 
 ---
 
-## How to Run
+# How to Run
 
-Each exercise is a standalone Java project with no external dependencies.
+Compile
 
 ```bash
-# Compile
-javac -d out src/com/ecommerce/search/*.java
-
-# Run
-java -cp out com.ecommerce.search.ProductSearchTest
+javac -d out src/**/*.java
 ```
 
-Recommended IDE: **IntelliJ IDEA** or **Eclipse**  
-Java version: **Java 17+**
+Run
+
+```bash
+java -cp out package.Main
+```
+
+**Recommended IDE**
+
+- IntelliJ IDEA
+- Eclipse
+- VS Code
+
+**Java Version**
+
+- Java 17+
 
 ---
 
-## Progress Tracker
+# Progress Tracker
 
 | Week | Module | Status |
 |------|--------|--------|
-| Week 1 | Design Patterns and Principles | ✅ Done |
-| Week 1 | Data Structures and Algorithms | ✅ Done |
+| Week 1 | Design Patterns & Principles | ✅ Completed |
+| Week 1 | Data Structures & Algorithms | ✅ Completed |
 | Week 2 | PL/SQL Programming | 🔄 In Progress |
-| Week 2 | TDD and Logging Framework | ⏳ Pending |
-| Week 3 | Spring Core and Maven | ⏳ Pending |
-| Week 3 | Spring Data JPA with Hibernate | ⏳ Pending |
-| Week 4 | Spring REST using Spring Boot 3 | ⏳ Pending |
+| Week 2 | TDD & Logging Framework | ⏳ Pending |
+| Week 3 | Spring Core & Maven | ⏳ Pending |
+| Week 3 | Spring Data JPA & Hibernate | ⏳ Pending |
+| Week 4 | Spring REST using Spring Boot | ⏳ Pending |
 | Week 5 | Microservices with Spring Cloud | ⏳ Pending |
 | Week 6 | React | ⏳ Pending |
-| Week 7 | Git, DevOps, Docker, Cloud, GenAI | ⏳ Pending |
+| Week 7 | Git, Docker, Cloud & GenAI | ⏳ Pending |
 
 ---
 
-## License
+# Technologies Used
 
-This repository is for educational purposes as part of the Cognizant DN 5.0 program.
+- Java
+- PL/SQL
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- Maven
+- REST APIs
+- Microservices
+- React
+- Git
+- Docker
+
+---
+
+# Author
+
+**Amit Bhardwaj**
+
+- GitHub: https://github.com/Amitbhardwaj001
+
+---
+
+# License
+
+This repository contains my solutions for the Cognizant Digital Nurture 5.0 Java Full Stack Engineer Program and is intended for educational and learning purposes only.
